@@ -33,6 +33,8 @@
 - **Command:** `wc <file>`
   - Counts the number of lines, words, and characters in a file.
 
+---
+
 ## Summary of Key Commands
 
 - **File Operations:**

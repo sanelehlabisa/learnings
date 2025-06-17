@@ -40,6 +40,8 @@ Linux is a powerful operating system widely used for various applications, espec
 - **Command:** `pwd`
   - Displays the absolute path of the current directory.
 
+---
+
 ## Summary of Key Commands
 
 - **File and Directory Management:**
