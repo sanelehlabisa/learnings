@@ -1,3 +1,5 @@
 venv/
 
 *.sqlite
+
+*stack-overflow-developer-survey-2020
