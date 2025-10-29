@@ -78,5 +78,5 @@ fastapi = { version = "^0.110.0", extras = ["all"] }
 ```
 
 ✅ **Next Step:**
-Move on to 3_poetry_basics.md
+Move on to `3_poetry_basics.md`
  to learn the main Poetry CLI commands for managing environments and dependencies.

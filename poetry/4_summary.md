@@ -78,7 +78,7 @@ build-backend = "poetry.core.masonry.api"
 
 ## 🧭 Typical Full Workflow
 
-``bash
+```bash
 poetry init
 poetry config virtualenvs.in-project true
 poetry env use python3.13
