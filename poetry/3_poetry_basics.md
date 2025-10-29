@@ -52,7 +52,7 @@ poetry env remove python
 ```bash
 poetry env list
 ```
-💡 Poetry automatically manages .venv inside your project if you enable:
+💡 Poetry automatically manages `.venv` inside your project if you enable:
 ```bash
 poetry config virtualenvs.in-project true
 ```
@@ -73,7 +73,7 @@ poetry add <pkg-1> <pkg-2> ... <pkg-n>  --group dev
 
 **Removing packages:**
 ```bash
-poetry remove numpy
+poetry remove <pkg-1> <pkg-2> ... <pkg-n>
 ```
 
 **Installing dependencies from `pyproject.toml`:**
