@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React App</title>
+</head>
+<body>
+    <div class="root"></div>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        // 1d.
+        const productCost = 10 + 2 * 8;
+        console.log(productCost);
+
+        // 1f.
+        const shippingCost = 5;
+
+        // 1g.
+        const today = dayjs().format('MMMM D')
+        console.log(today);
+
+        // 1j.
+        let rtc = dayjs().format("HH:mm:ss");
+
+        
+        const container = document.querySelector(".root");
+            
+        let root = ReactDOM.createRoot(container);
+        setInterval(()=>{
+            rtc = dayjs().format("HH:mm:ss");
+            const div = (
+            <div>
+                1a.
+                <br/>
+                <button>Good job!</button>
+                <hr/>
+                1b.
+                <br/>
+                <p>My name is {"Sanele Hlabisa"}</p>
+                <hr/>
+                1c.
+                <br/>
+                <div>
+                    <p>Cotton socks</p>
+                    <p>Price: ${10}</p>
+                    <button>Add to Cart</button>    
+                </div>
+                <hr/>
+                1d.
+                <br/>
+                <p>{"const productCost = 10 + 2 * 8;"}</p>
+                <p>{"console.log(productCost);"}</p>
+                <hr/>
+                1e.
+                <br/>
+                <p>Product Cost: ${productCost}</p>
+                <hr/>
+                1f.
+                <div>
+                    <p>Product cost: ${productCost}</p>
+                    <p>Shipping cost: ${shippingCost}</p>
+                    <p>Total cost: ${productCost + shippingCost}</p>
+                    <button>Place your order</button>
+                </div>
+                <hr/>
+                1g.
+                <p>{"const today = dayjs().format('MMMM D')"}</p>
+                <p>{"console.log(today);"}</p>
+                <hr/>
+                1h.
+                <div>
+                    Today is {today}
+                </div>
+                <hr/>
+                1i.
+                <p>Current time: {dayjs().format('HH:mm:ss')}</p>
+                <hr/>
+                1j.
+                <p>Current time:u {rtc}</p>
+
+            </div>
+        );
+            root.render(div);
+        }, 1000);
+    </script>
+</body>
+</html>
