@@ -1,0 +1,63 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise</title>
+</head>
+
+<body>
+    <div class="container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        function Counter({ count, setCount }) {
+            return (
+                <>
+                    <button onClick={() => { console.log("Clicked"); setCount(count + 1); }}>Clicked {count} time{(count == 1) ? "" : "s"}</button>
+                </>
+            );
+        }
+
+        function App() {
+            const [count, setCount] = React.useState(0);
+
+            const [inputText, setInputText] = React.useState("");
+
+            return (
+                <>
+                    <Counter 
+                        count={count}
+                        setCount={setCount}
+                    />
+                    <Counter 
+                        count={count}
+                        setCount={setCount}
+                    />
+                    <button onClick={() => { setCount(0); }}>reset</button>
+                    <hr />
+                    <input 
+                        type="text" 
+                        value={inputText}
+                        onChange={
+                            (e) => { 
+                                setInputText(e.target.value);
+                            }
+                        } 
+                    />
+                    <button onClick={() => { setInputText(""); }}>reset</button>
+                    <button onClick={() => { setInputText("Alice"); }}>example</button>
+                    <p>Hello {inputText}</p>
+                </>
+            );
+        }
+
+        const container = document.querySelector('.container');
+        ReactDOM.createRoot(container).render(<App />);
+    </script>
+</body>
+
+</html>
