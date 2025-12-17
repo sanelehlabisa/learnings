@@ -1,0 +1,48 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS and Hooks</title>
+    <style>
+        button {
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            color: white;
+        }
+
+        .off {
+            background-color: rgb(220, 53, 69);
+        }
+
+        .on {
+            background-color: rgb(25, 135, 84);
+        }
+    </style>
+</head>
+<body>
+    <div class="root"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        function App() {
+            const [isButtonOn, setIsButtonOn] = React.useState(true);
+            return (
+                <>
+                    <button 
+                        className={isButtonOn?"on":"off"}
+                        onClick={()=>{setIsButtonOn(!isButtonOn)}}
+                    >
+                        O{(isButtonOn)?"N":"FF"}
+                    </button>
+                </>
+            );
+        }
+
+        const root = document.querySelector('.root');
+        ReactDOM.createRoot(root).render(<App />);
+    </script>
+</body>
+</html>
