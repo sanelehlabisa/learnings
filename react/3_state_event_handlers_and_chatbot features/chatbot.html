@@ -17,15 +17,21 @@
   <script type="text/babel">
     function ChatInput({ chatMessages, setChatMessages }) {
       const [inputText, setInputText] = React.useState("");
+      const [isLoading, setIsLoading] = React.useState(true);
+
       function saveInputText(event) {
         setInputText(event.target.value);
       }
 
       async function sendMessage() {
         const prevInputText = inputText;
+        if(prevInputText.replace(/\s/g, "")==""){
+          console.log("The input is empty");
+          return;
+        }
         setInputText("");
         const latestId = crypto.randomUUID();
-
+        
         // Add user message and loading message
         setChatMessages((currentMessages) => [
           ...currentMessages,
@@ -35,14 +41,14 @@
             id: crypto.randomUUID()
           },
           {
-            message: "Loading",
+            message: "Loading...",
             sender: "robot",
             id: latestId
           }
         ]);
 
         const response = await Chatbot.getResponseAsync(prevInputText);
-
+        setIsLoading((isLoading)=>{isLoading=false;});
         // Update loading message with actual response using functional update to get latest state
         setChatMessages((currentMessages) =>
           currentMessages.map((chatMessage) =>
@@ -51,6 +57,7 @@
               : chatMessage
           )
         );
+        return;
       }
 
       return (
