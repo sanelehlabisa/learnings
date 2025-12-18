@@ -1,0 +1,72 @@
+import { useState } from "react";
+import { Chatbot } from "supersimpledev";
+import "./ChatInput.css";
+
+export function ChatInput({ chatMessages, setChatMessages }) {
+  const [inputText, setInputText] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+
+  function saveInputText(event) {
+    setInputText(event.target.value);
+  }
+
+  async function sendMessage() {
+    const prevInputText = inputText;
+    if (prevInputText.replace(/\s/g, "") == "") {
+      console.log("The input is empty");
+      return;
+    }
+    setInputText("");
+    const latestId = crypto.randomUUID();
+
+    // Add user message and loading message
+    setChatMessages((currentMessages) => [
+      ...currentMessages,
+      {
+        message: prevInputText,
+        sender: "user",
+        id: crypto.randomUUID()
+      },
+      {
+        message: "Loading...",
+        sender: "robot",
+        id: latestId
+      }
+    ]);
+
+    const response = await Chatbot.getResponseAsync(prevInputText);
+    setIsLoading(false);
+    // Update loading message with actual response using functional update to get latest state
+    setChatMessages((currentMessages) =>
+      currentMessages.map((chatMessage) =>
+        chatMessage.id === latestId
+          ? { ...chatMessage, message: response }
+          : chatMessage
+      )
+    );
+    return;
+  }
+
+  return (
+    <div className="chat-input-container">
+      <input
+        placeholder="Send a message to Chatbot..."
+        size="30"
+        value={inputText}
+        onChange={saveInputText}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            sendMessage();
+          } else if (e.key === "Escape") {
+            setInputText("");
+          }
+        }}
+        className="chat-input"
+      />
+      <button
+        onClick={sendMessage}
+        className="send-button"
+      >Send</button>
+    </div>
+  );
+}
