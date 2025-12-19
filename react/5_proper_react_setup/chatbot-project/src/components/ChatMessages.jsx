@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import dayjs from "dayjs";
 import { ChatMessage } from "./ChatMessage";
 import "./ChatMessages.css";
 
@@ -31,6 +32,7 @@ export function ChatMessages({ chatMessages }) {
                 message={chatMessage.message}
                 sender={chatMessage.sender}
                 key={chatMessage.id}
+                timestamp={chatMessage.timestamp}
               />
             );
           })

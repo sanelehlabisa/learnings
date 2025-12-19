@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Chatbot } from "supersimpledev";
+import dayjs from "dayjs";
 import "./ChatInput.css";
 
 export function ChatInput({ chatMessages, setChatMessages }) {
@@ -18,6 +19,7 @@ export function ChatInput({ chatMessages, setChatMessages }) {
     }
     setInputText("");
     const latestId = crypto.randomUUID();
+    const timestamp = dayjs().valueOf();
 
     // Add user message and loading message
     setChatMessages((currentMessages) => [
@@ -25,12 +27,14 @@ export function ChatInput({ chatMessages, setChatMessages }) {
       {
         message: prevInputText,
         sender: "user",
-        id: crypto.randomUUID()
+        id: crypto.randomUUID(),
+        timestamp: timestamp
       },
       {
         message: "Loading...",
         sender: "robot",
-        id: latestId
+        id: latestId,
+        timestamp: timestamp
       }
     ]);
 
@@ -44,6 +48,12 @@ export function ChatInput({ chatMessages, setChatMessages }) {
           : chatMessage
       )
     );
+    return;
+  }
+
+  function clearMessages() {
+    localStorage.setItem('messages', JSON.stringify([]));
+    setChatMessages([]);
     return;
   }
 
@@ -65,8 +75,16 @@ export function ChatInput({ chatMessages, setChatMessages }) {
       />
       <button
         onClick={sendMessage}
-        className="send-button"
-      >Send</button>
+        className="green-button"
+      >
+        Send
+      </button>
+      <button
+        onClick={clearMessages}
+        className="gray-button"
+      >
+        Clear
+      </button>
     </div>
   );
 }

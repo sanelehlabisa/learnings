@@ -4,3 +4,8 @@
   overflow-y: scroll;
   scrollbar-width: none;
 }
+
+p {
+  text-align: center;
+  color: rgb(118, 118, 118);
+}

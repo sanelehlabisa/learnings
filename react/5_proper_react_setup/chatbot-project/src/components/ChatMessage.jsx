@@ -1,9 +1,11 @@
+import dayjs from 'dayjs';
 import RobotProfileImage from "../assets/robot.png";
 import UserProfileImage from "../assets/user.png";
 import LoadingSpinnerImage from "../assets/loading-spinner.gif";
 import "./ChatMessage.css";
 
-export function ChatMessage({ message, sender }) {
+export function ChatMessage({ message, sender, timestamp }) {
+
   return (
     <div className={(sender === "robot" ? "chat-message-robot" : "chat-message-user")}>
       {sender === "robot" && (
@@ -18,6 +20,9 @@ export function ChatMessage({ message, sender }) {
             :
             (message)
         }
+        <div className="timestamp">
+          {dayjs(timestamp).format("HH:mm")}
+        </div>
       </div>
       {sender === "user" && (
         <img src={UserProfileImage} className="chat-message-profile" />
