@@ -8,20 +8,28 @@ import { PaymentSummary } from "./PaymentSummary";
 export function CheckoutPage({ cart, loadCart }) {
     const [deliveryOptions, setDeliveryOptions] = useState([]);
     const [paymentSummary, setPaymentSummary] = useState(null);
-
+    const loadDeliveryOptions = async () => {
+        const response = await axios.get("/api/delivery-options?expand=estimatedDeliveryTime");
+        setDeliveryOptions(response.data);
+    }
+    const loadPaySummary = async () => {
+        const response = await axios.get("/api/payment-summary");
+        setPaymentSummary(response.data);
+    }
     useEffect(
         () => {
-            const getCheckoutData = async () => {
-                let response = await axios.get("/api/delivery-options?expand=estimatedDeliveryTime");
-                setDeliveryOptions(response.data);
-                response = await axios.get("/api/payment-summary");
-                setPaymentSummary(response.data);
-            }
-            getCheckoutData()
-
+            loadPaySummary();
         },
         [cart]
     );
+
+    useEffect(
+        () => {
+            loadDeliveryOptions();
+        }, 
+        []
+    );
+    window.axios = axios;
     return (
         <>
             <title>Checkout</title>
