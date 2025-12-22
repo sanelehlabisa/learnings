@@ -18,17 +18,29 @@ export function CartItem({ cartItem, loadCart }) {
     }
     return (
         <>
-            <img className="product-image"
-                src={cartItem.product.image} />
+            <img 
+                className="product-image"
+                src={cartItem.product.image} 
+                data-testid="product-image" 
+            />
 
             <div className="cart-item-details">
-                <div className="product-name">
+                <div 
+                    className="product-name"
+                    data-testid="product-name"
+                >
                     {cartItem.product.name}
                 </div>
-                <div className="product-price">
+                <div 
+                    className="product-price"
+                    data-testid="product-price"
+                >
                     {formartMoney(cartItem.product.priceCents)}
                 </div>
-                <div className="product-quantity">
+                <div 
+                    className="product-quantity" 
+                    data-testid="product-quantity"
+                >
                     <span>
                         Quantity: {
                             showTextbox ? (
@@ -77,12 +89,14 @@ export function CartItem({ cartItem, loadCart }) {
                                 setShowTextbox(!showTextbox)
                             }
                         }
+                        data-testid="update-quantity-link"
                     >
                         Update
                     </span>
                     <span 
                         className="delete-quantity-link link-primary"
                         onClick={deleteCartItem}
+                        data-testid="delete-quantity-link"
                     >
                         Delete
                     </span>

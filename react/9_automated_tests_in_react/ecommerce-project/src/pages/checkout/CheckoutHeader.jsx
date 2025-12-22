@@ -15,19 +15,40 @@ export function CheckoutHeader({ cart }) {
         <div className="checkout-header">
             <div className="header-content">
                 <div className="checkout-header-left-section">
-                    <Link to="/">
-                        <img className="logo" src={Logo} />
-                        <img className="mobile-logo" src={MobileLogo} />
+                    <Link 
+                        to="/"
+                        data-testid="root-link"
+                    >
+                        <img 
+                            className="logo" 
+                            src={Logo}
+                            data-testid="logo-image" 
+                        />
+                        <img 
+                            className="mobile-logo" 
+                            src={MobileLogo} 
+                            data-testid="mobile-logo-image"
+                        />
                     </Link>
                 </div>
 
                 <div className="checkout-header-middle-section">
-                    Checkout (<Link className="return-to-home-link"
-                        to="/">{totalQuantity} items</Link>)
+                    Checkout (
+                        <Link 
+                            className="return-to-home-link" 
+                            to="/" 
+                            data-testid="return-to-home-link"
+                        >
+                            {totalQuantity} items
+                        </Link>
+                        )
                 </div>
 
                 <div className="checkout-header-right-section">
-                    <img src={CheckoutLockIcon} />
+                    <img 
+                        src={CheckoutLockIcon} 
+                        data-testid="checkout-icon"
+                    />
                 </div>
             </div>
         </div>

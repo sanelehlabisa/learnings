@@ -22,11 +22,21 @@ export function Header({ cart }) {
         <>
             <div className="header">
                 <div className="left-section">
-                    <NavLink to="/" className="header-link">
-                        <img className="logo"
-                            src={LogoWhite} />
-                        <img className="mobile-logo"
-                            src={MobileLogoWhite} />
+                    <NavLink 
+                    to="/" 
+                    className="header-link"
+                    data-testid="header-link"    
+                >
+                        <img 
+                            className="logo"
+                            src={LogoWhite} 
+                            data-testid="logo-image"
+                        />
+                        <img 
+                            className="mobile-logo"
+                            src={MobileLogoWhite} 
+                            data-testid="mobile-logo-image"
+                        />
                     </NavLink>
                 </div>
 
@@ -41,6 +51,7 @@ export function Header({ cart }) {
                             }
                         } 
                         value={searchText}
+                        data-testid="search-bar"
                     />
 
                     <button 
@@ -50,19 +61,35 @@ export function Header({ cart }) {
                                 navigate(`/?search=${searchText}`);
                             }
                         }
+                        data-testid="search-button"
                     >
-                        <img className="search-icon" src={SearchIcon} />
+                        <img 
+                            className="search-icon" 
+                            src={SearchIcon} 
+                            data-testid="search-icon"
+                        />
                     </button>
                 </div>
 
                 <div className="right-section">
-                    <NavLink className="orders-link header-link" to="/orders">
-
+                    <NavLink 
+                        className="orders-link header-link" 
+                        to="/orders" 
+                        data-testid="order-link"
+                    >
                         <span className="orders-text">Orders</span>
                     </NavLink>
 
-                    <NavLink className="cart-link header-link" to="/checkout">
-                        <img className="cart-icon" src={CartIcon} />
+                    <NavLink 
+                        className="cart-link header-link" 
+                        to="/checkout" 
+                        data-testid="cart-link"
+                    >
+                        <img 
+                            className="cart-icon" 
+                            src={CartIcon} 
+                            data-testid="cart-icon"
+                        />
                         <div className="cart-quantity">
                             {totalQuantity}
                         </div>

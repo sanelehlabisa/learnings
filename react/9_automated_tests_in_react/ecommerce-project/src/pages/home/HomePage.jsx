@@ -1,7 +1,7 @@
 import axios from "axios";
 import { useState, useEffect } from "react";
 import { Header } from "../../components/Header";
-import { ProductGrid } from "./ProductGrid";
+import { ProductsGrid } from "./ProductsGrid";
 import "./HomePage.css";
 import { useSearchParams } from "react-router";
 
@@ -27,7 +27,7 @@ export function HomePage({ cart, loadCart }) {
             <link rel="icon" type="image/svg+xml" href="home-favicon.png" />
             <Header cart={cart} /> 
             <div className="home-page">
-                <ProductGrid products={products} loadCart={loadCart} />
+                <ProductsGrid products={products} loadCart={loadCart} />
             </div>
         </>
     );

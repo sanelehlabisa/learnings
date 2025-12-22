@@ -1,3 +1,4 @@
 export function formartMoney(amountCents) {
-    return `$${(amountCents / 100).toFixed(2)}`;
+    const amount = amountCents / 100;
+    return `${amount < 0 ? "-" : "" }$${Math.abs(amount).toFixed(2)}`;
 }
