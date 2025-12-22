@@ -76,6 +76,7 @@ export function Product({ product, loadCart }) {
                 onClick={
                     addToCart
                 }
+                data-testid="add-to-cart-button"
             > 
                 Add to Cart 
             </button>
