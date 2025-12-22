@@ -13,7 +13,7 @@ export function HomePage({ cart, loadCart }) {
     useEffect(
         () => {
             const getHomeData = async () => {
-                const response = await axios.get("/api/products" + (searchText ? `/search=${searchText}` : ""));
+                const response = await axios.get("/api/products" + (searchText ? `?search=${searchText}` : ""));
                 setProducts(response.data);
             }
             getHomeData();
