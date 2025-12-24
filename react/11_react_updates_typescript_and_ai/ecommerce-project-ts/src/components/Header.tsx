@@ -6,7 +6,15 @@ import MobileLogoWhite from "../assets/images/mobile-logo-white.png";
 import "./Header.css";
 import { useState } from "react";
 
-export function Header({ cart }) {
+type HeaderProps = {
+    cart: {
+        productId: string,
+        quantity: number,
+        deliveryOptionId: string,
+    }[]
+};
+
+export function Header({ cart }: HeaderProps) {
     let totalQuantity = 0;
     cart.forEach(
         (cartItem) => {
