@@ -1,0 +1,11 @@
+# What we are goind to cover in this chapter
+- Now:
+    - PyTorch basics & fundamental (dealing wuth tensor and tensor operations).
+- Later:
+    - Preprocess data (getting into tensors).
+    - Buildinf and using pretarin deep learning modesl
+    - Fitting a model to data (learning patterns)
+    - Making predictions with model (using patterns)
+    - Evaluating model predictions
+    - Saving and loading models
+    - Using trained model to make preditions of custom data
