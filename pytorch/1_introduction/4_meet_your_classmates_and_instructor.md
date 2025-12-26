@@ -12,7 +12,6 @@ Go to the #accountability-buddies and find a buddy who is starting a ZTM course 
 ## Step 4
 check out #general or your course specific channel to meet others in your class. We will be announcing class hangouts and instructor meetups/livestreams in there. Some of the channels available for you to join are:
 
-
 #machinelearning-ai - For all questions & discussions related to Machine Learning and PyTorch!
 #alumni - Ask graduates of this course questions
 #womenintech - For the female coders out there
