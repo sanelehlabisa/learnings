@@ -1,240 +1,296 @@
-# 🧠 Deep Learning & PyTorch Fundamentals
+# 🧠 PyTorch Fundamentals
 
 ## 🤔 Why Deep Learning?
 
-Use deep learning when **rules explode** and humans can’t keep up.
+Use deep learning when **rules don’t scale**.
 
-> If simple rules work, use them.
-> If rules don’t scale, learn them.
+* Too many rules to write
+* Rules change over time
+* Patterns are hidden in data
 
----
-
-## ✅ When Deep Learning Works Best
-
-* 🔢 Too many rules to hand-code
-* 🌍 Changing environments
-* 📊 Large datasets
-* 👁️ Unstructured data (images, text, audio)
-
-Example:
-Food classification → pixels → patterns → labels.
-
----
-
-## ❌ When *Not* to Use Deep Learning
-
-* 🧾 When explanations are required
-* ⚙️ When a simple algorithm works
-* 🚫 When errors are unacceptable
-* 📉 When data is scarce
+> If a simple rule-based system works, use it.
+> Deep learning is for when rules collapse.
 
 ---
 
 ## ⚖️ Machine Learning vs Deep Learning
 
-**Machine Learning**
+### 📊 Machine Learning
 
-* Best for structured/tabular data
-* Easier to explain, faster to train
-* Examples: Random Forest, XGBoost, SVM
+* Best for **structured/tabular data**
+* Faster to train, easier to explain
+* Manual feature engineering
 
-**Deep Learning**
+Examples:
 
-* Best for unstructured data
+* Random Forest
+* XGBoost
+* SVM
+* k-NN
+
+---
+
+### 🧠 Deep Learning
+
+* Best for **unstructured data**
 * Learns features automatically
-* Examples: CNNs, RNNs, Transformers
+* Needs more data + compute
+
+Examples:
+
+* CNNs (images)
+* RNNs (sequences)
+* Transformers (everything)
 
 ---
 
 ## 🧠 Neural Networks (Mental Model)
 
-A neural network is a **stack of transformations**.
+A neural network is a **parameterized function**.
 
 ```
-Real-world data → Numbers → Layers → Learned representation → Prediction
+Input → Numbers → Layers → Representation → Output
 ```
 
 * Input layer → receives data
-* Hidden layers → learn patterns
-* Output layer → produces result
+* Hidden layers → learn features
+* Output layer → prediction
+
+Training = adjusting numbers to reduce error.
 
 ---
 
 ## 🎓 Types of Learning
 
-* **Supervised** — learn from labeled data
-* **Unsupervised / Self-supervised** — learn structure
-* **Transfer learning** — reuse learned features
-* **Reinforcement learning** — actions + rewards
+* **Supervised** → labeled data
+* **Unsupervised / Self-supervised** → structure discovery
+* **Transfer Learning** → reuse learned features
+* **Reinforcement Learning** → reward-based learning
 
 ---
 
-## 🌍 Common DL Use Cases
+## 🌍 Deep Learning Use Cases
 
-* Recommendation systems
-* Translation (Seq2Seq)
-* Speech recognition
 * Image classification & detection
+* Speech recognition
+* Translation (Seq2Seq)
+* Recommendation systems
 * Spam detection
 
 ---
 
 # 🔥 What Is PyTorch?
 
-**PyTorch** is a Python deep learning framework for **fast experimentation and scalable training**.
+**PyTorch** is a Python deep learning framework designed for **research + production**.
 
-Why it’s popular:
+Why it dominates:
 
-* 🧪 Dynamic graphs (easy debugging)
+* 🧪 Dynamic computation graphs
 * ⚡ GPU & multi-GPU support
-* 📦 End-to-end ML pipeline
-* 🧠 Research → production friendly
+* 📦 Full ML pipeline
+* 🧠 Python-first & readable
+
+Originally built at Meta, now industry standard.
 
 ---
 
-## 🖥️ GPU vs TPU (Quick)
+## 🖥️ Hardware Acceleration
 
-* **GPU** — parallel matrix computation (`CUDA`)
-* **TPU** — Google’s specialized tensor hardware
+* **CPU** → general purpose
+* **GPU** → parallel tensor math (CUDA)
+* **TPU** → specialized tensor hardware (Google)
 
 Deep learning = matrix math → parallel hardware wins.
 
 ---
 
-# 🔢 Tensors (Core of PyTorch)
+# 🔢 Tensors — The Core Abstraction
 
 A **tensor** is a numerical container with shape.
 
-* Scalar → `0D`
-* Vector → `1D`
-* Matrix → `2D`
-* Tensor → `3D+`
+| Concept | Example                       |
+| ------- | ----------------------------- |
+| Scalar  | `torch.tensor(7)`             |
+| Vector  | `torch.tensor([1,2])`         |
+| Matrix  | `torch.tensor([[1,2],[3,4]])` |
+| Tensor  | `torch.rand(1,3,224,224)`     |
 
 Everything in PyTorch is a tensor.
 
 ---
 
-## 🎲 Tensor Creation
+## 🧱 Tensor Creation
 
-* `torch.tensor([1,2,3])` → create tensor from data
-* `torch.rand(3,4)` → random tensor
-* `torch.zeros(3,4)` → tensor of zeros
-* `torch.ones(2,3)` → tensor of ones
+* `torch.tensor(data)` → from Python data
+* `torch.rand(shape)` → random values `[0,1)`
+* `torch.randn(shape)` → normal distribution
+* `torch.zeros(shape)` → all zeros
+* `torch.ones(shape)` → all ones
+* `torch.arange(start, end, step)` → range
+* `torch.linspace(start, end, steps)` → evenly spaced
 
 ---
 
-## 📐 Tensor Properties
+## 📐 Tensor Attributes
 
 * `tensor.ndim` → number of dimensions
 * `tensor.shape` → tensor shape
 * `tensor.dtype` → data type
 * `tensor.device` → CPU or GPU
-* `tensor.item()` → get Python scalar from 0D tensor
+* `tensor.item()` → Python scalar from 0D tensor
 
 ---
 
-# 🧮 Core Tensor Operations (One-Liners)
+## 🔁 Tensor Data Types
 
-### ➕ Math Ops
+* `torch.float32` → default, fast
+* `torch.float16` → memory efficient
+* `torch.int64` → indices & labels
 
-* `torch.add(A, 1)` → adds 1 to every element
-* `torch.sub(A, B)` → element-wise subtraction
-* `torch.mul(A, B)` → element-wise multiplication
-* `torch.div(A, B)` → element-wise division
+Convert:
+
+* `tensor.float()` → cast to float
+* `tensor.type(torch.int64)` → explicit cast
 
 ---
 
-### 🔢 Reduction Ops
+# 🧮 Core Tensor Operations
 
-* `torch.sum(A)` → sum of all elements
+## ➕ Math Ops
+
+* `torch.add(A, B)` → element-wise add
+* `torch.sub(A, B)` → element-wise subtract
+* `torch.mul(A, B)` → element-wise multiply
+* `torch.div(A, B)` → element-wise divide
+
+---
+
+## 🔢 Reduction Ops
+
+* `torch.sum(A)` → sum of elements
 * `torch.mean(A)` → average
-* `torch.max(A)` → maximum value
-* `torch.min(A)` → minimum value
+* `torch.max(A)` → max value
+* `torch.min(A)` → min value
 
 ---
 
-### 📏 Shape Ops
+## 📏 Shape & View Ops
 
-* `A.reshape(2,3)` → change shape (same data)
-* `A.view(2,3)` → reshape (memory-shared)
+* `A.reshape(shape)` → reshape tensor
+* `A.view(shape)` → reshape (shared memory)
 * `A.T` → transpose
-* `A.squeeze()` → remove size-1 dimensions
-* `A.unsqueeze(0)` → add dimension
+* `A.squeeze()` → remove size-1 dims
+* `A.unsqueeze(dim)` → add dimension
 
 ---
 
-### 🎯 Indexing & Selection
+## 🎯 Indexing & Selection
 
 * `A[0]` → first row
 * `A[:, 1]` → all rows, column 1
-* `torch.argmax(A)` → index of max value
-* `torch.argmin(A)` → index of min value
+* `torch.argmax(A)` → index of max
+* `torch.argmin(A)` → index of min
 
 ---
 
-### 🔁 Comparison Ops
+## 🔁 Comparison Ops
 
-* `A == B` → element-wise comparison
-* `torch.gt(A, 5)` → values greater than 5
-* `torch.where(A > 0, 1, 0)` → conditional selection
-
----
-
-### 🔀 Randomness
-
-* `torch.manual_seed(42)` → reproducible randomness
-* `torch.rand_like(A)` → random tensor with same shape
+* `A == B` → equality check
+* `A > 5` → boolean mask
+* `torch.where(A > 0, 1, 0)` → conditional
 
 ---
 
-### 🧠 Gradients (Preview)
+## 🔀 Randomness & Reproducibility
+
+* `torch.manual_seed(42)` → reproducible results
+* `torch.rand_like(A)` → random tensor, same shape
+
+---
+
+## ⚡ Matrix Multiplication (Critical)
+
+* `torch.matmul(A, B)` → matrix multiply
+* `A @ B` → shorthand operator
+
+Rule:
+
+> Inner dimensions must match.
+
+---
+
+## 🔄 NumPy ↔ PyTorch
+
+* `torch.from_numpy(arr)` → NumPy → Tensor
+* `tensor.numpy()` → Tensor → NumPy
+
+⚠️ Shares memory unless copied.
+
+---
+
+## 🚀 Device Management
+
+* `torch.cuda.is_available()` → GPU check
+* `tensor.to("cuda")` → move to GPU
+* `tensor.to("cpu")` → move to CPU
+
+Models + data must be on the **same device**.
+
+---
+
+## 🧠 Autograd (Foundations of Training)
 
 * `tensor.requires_grad_(True)` → track gradients
-* `tensor.backward()` → compute gradients
+* `loss.backward()` → compute gradients
+* `tensor.grad` → access gradients
 
-(Used later for training)
-
----
-
-## 🎯 Why Random Tensors Matter
-
-Neural networks start **random** and learn by adjustment.
-
-> Training = reducing randomness into structure.
+This powers backpropagation.
 
 ---
 
-## 📘 Chapter Scope
+## 🎲 Why Random Initialization Matters
 
-**Now**
+Neural networks start random.
 
-* Tensor basics
-* Shapes & operations
-* Randomness & data types
+Training =
 
-**Later**
-
-* Datasets & preprocessing
-* Models & training loops
-* Evaluation & saving
-* Inference on real data
+> Gradually shaping randomness into structure.
 
 ---
 
-## 🧭 How to Learn Effectively
+## 🧪 Exercises & Demos (Key Lessons)
 
-* Code along
-* Break things
-* Visualize confusion
-* Ask questions early
-* Ship imperfect work
+* Shapes matter more than values
+* Broadcasting is powerful but dangerous
+* Device mismatches break code
+* Reproducibility saves sanity
+
+---
+
+## 🧭 How to Think in PyTorch
+
+* Everything is a tensor
+* Shapes are contracts
+* Operations are vectorized
+* Models are functions
+* Training is optimization
 
 ---
 
 ## 🔗 Core Resources
 
-* 📘 Book: [https://learnpytorch.io](https://learnpytorch.io)
+* 📘 Book: [https://www.learnpytorch.io](https://www.learnpytorch.io)
 * 💻 Code: [https://github.com/mrdbourke/pytorch-deep-learning](https://github.com/mrdbourke/pytorch-deep-learning)
-* 💬 Q&A: [https://github.com/mrdbourke/pytorch-deep-learning/discussions](https://github.com/mrdbourke/pytorch-deep-learning/discussions)
+* 💬 Discussions: [https://github.com/mrdbourke/pytorch-deep-learning/discussions](https://github.com/mrdbourke/pytorch-deep-learning/discussions)
 * 🐞 Issues: [https://github.com/mrdbourke/pytorch-deep-learning/issues](https://github.com/mrdbourke/pytorch-deep-learning/issues)
 * 🔥 Docs: [https://pytorch.org](https://pytorch.org)
+
+---
+
+## 🧠 Mental Models
+
+* Tensor = data + shape
+* Model = function with parameters
+* Training = minimizing error
+* GPU = fast matrix engine
+* PyTorch = experimentation first
