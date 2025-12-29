@@ -1,199 +1,473 @@
-# 🧠 AI, ML & DL — Big Picture
+# 🧠 Introduction - Deep Learning with PyTorch
 
-## 🤖 Artificial Intelligence (AI)
+## 🌐 AI vs ML vs DL
 
-**AI** is the broad goal:
+### 🤖 Artificial Intelligence (AI)
 
-> Making machines perform tasks that normally require human intelligence.
+**AI** is the goal:
 
-Examples: reasoning, perception, decision-making, language understanding.
+> Make machines perform tasks that normally require human intelligence.
+
+Examples:
+
+* Playing games
+* Understanding language
+* Making decisions
+
+AI can be:
+
+* Rule-based
+* Statistical
+* Learning-based
 
 ---
 
-## 📊 Machine Learning (ML)
+### 📊 Machine Learning (ML)
 
-**ML** is a subset of AI where systems **learn patterns from data instead of hard-coded rules**.
+**ML** is a subset of AI.
 
 Core idea:
 
-* Data → numbers
-* Algorithms → discover patterns
-* Models → improve with experience
+> Learn patterns from data instead of hard-coding rules.
 
-Example:
-Spam filter learns from labeled emails instead of rule lists.
-
----
-
-## 🧠 Deep Learning (DL)
-
-**DL** is a subset of ML using **multi-layer neural networks**.
-
-Why it matters:
-
-* Excels at **unstructured data** (images, text, audio)
-* Scales with more data + compute (GPUs)
-* Learns features automatically (less manual feature engineering)
-
-Example:
-Image pixels → edges → shapes → objects.
-
----
-
-## 🔁 Programming vs Learning
-
-**Traditional Programming**
+How it works:
 
 ```
-Input + Rules → Output
+Data → Features → Algorithm → Model → Predictions
 ```
 
-**Machine Learning**
+Examples:
+
+* Spam detection
+* Credit scoring
+* Demand forecasting
+
+Popular ML algorithms:
+
+* Linear / Logistic Regression
+* Decision Trees
+* Random Forest
+* XGBoost
+* k-NN
+* SVM
+
+Best for:
+
+* Structured / tabular data
+* Smaller datasets
+* Explainability
+
+---
+
+### 🧠 Deep Learning (DL)
+
+**DL** is a subset of ML.
+
+Core idea:
+
+> Learn features + patterns automatically using neural networks.
+
+How it works:
 
 ```
-Input + Output → Rules (learned by model)
+Raw data → Neural network → Learned representation → Output
 ```
 
-This inversion is the core mental shift.
+Examples:
+
+* Image recognition
+* Speech recognition
+* Translation
+* Chatbots
+
+Best for:
+
+* Unstructured data (images, text, audio)
+* Large datasets
+* Complex patterns
 
 ---
 
-# 🔥 What is PyTorch?
+## 🧩 When to Use What
 
-**PyTorch** is an open-source **deep learning framework** built on Python.
+| Problem       | Best Tool |
+| ------------- | --------- |
+| Simple rules  | Rules     |
+| Tabular data  | ML        |
+| Images / text | DL        |
+| Small data    | ML        |
+| Massive data  | DL        |
 
-Why it’s popular:
-
-* 🧠 Dynamic computation graphs (easy debugging)
-* ⚡ GPU / CUDA acceleration
-* 🧪 Research-friendly, production-ready
-* 📖 Pythonic & readable
-
-Used for:
-
-* Model building
-* Training loops
-* Automatic differentiation
-* Deployment pipelines
+> **Rule of thumb:**
+> If rules scale → don’t use DL.
 
 ---
 
-## 🏭 Where PyTorch is Used
+## 🧠 Neural Networks
 
-* 🚗 Autonomous driving (computer vision)
-* 📸 Image & video processing
-* 🗣️ NLP & speech systems
-* 🧪 Academic research
-* 🏢 Industry ML pipelines
+A **neural network** is a **parameterized function**.
 
----
+```
+Input → Layers → Representation → Output
+```
 
-# 🧰 Deep Learning Ecosystem (Quick View)
+Components:
 
-## 🧪 Other DL Frameworks
+* **Input layer** → receives data
+* **Hidden layers** → learn patterns
+* **Output layer** → prediction
 
-* **TensorFlow / Keras** — production & deployment heavy
-* **JAX** — high-performance research
-* **MXNet** — legacy / niche
-* **ONNX** — model interchange format
+Learning = adjusting parameters to reduce error.
 
 ---
 
-## 🗣️ Common Languages
+## 🧬 Neural Networks by Problem Type
 
-* **Python** — dominant for DL
-* **C++** — performance & deployment
-* **CUDA** — GPU kernels
+### 👁️ Vision
 
----
-
-# 🧠 Popular Deep Learning Models (Tip of the Iceberg)
-
-### 👁️ Computer Vision
-
-* CNNs
+* CNN (Convolutional Neural Network)
 * ResNet
 * EfficientNet
 * Vision Transformers (ViT)
 
-### 🗣️ NLP
+Used for:
 
-* RNN / LSTM / GRU
+* Image classification
+* Object detection
+* Segmentation
+
+---
+
+### 🗣️ Language & Sequences
+
+* RNN
+* LSTM / GRU
 * Transformers
+
+Used for:
+
+* Translation
+* Text generation
+* Speech recognition
+
+---
+
+### 🔢 Structured / General
+
+* Fully Connected (Dense) Networks
+* MLPs
+
+Used for:
+
+* Regression
+* Classification
+
+---
+
+## 🎓 Types of Learning (Well Defined)
+
+### ✅ Supervised Learning
+
+* Data is labeled
+* Learn input → output mapping
+
+Examples:
+
+* Image classification
+* Regression
+
+Models:
+
+* Linear models
+* CNNs
+* Transformers
+
+---
+
+### 🔍 Unsupervised Learning
+
+* No labels
+* Discover structure
+
+Examples:
+
+* Clustering
+* Dimensionality reduction
+
+Models:
+
+* K-Means
+* Autoencoders
+* PCA
+
+---
+
+### 🧠 Self-Supervised Learning
+
+* Labels generated from data itself
+* Pretraining strategy
+
+Examples:
+
+* Masked language modeling
+* Contrastive learning
+
+Models:
+
 * BERT
-* GPT-style models
-
-### 🔊 Audio / Time Series
-
-* RNNs
-* 1D CNNs
-* Transformers
+* SimCLR
 
 ---
 
-# 📚 Course Focus (PyTorch Deep Learning)
+### 🔁 Transfer Learning
 
-## What You’ll Learn
+* Reuse pretrained models
+* Fine-tune on new task
 
-* 🔢 Tensors & autograd
-* 🔄 End-to-end ML workflows
-* 🧠 Neural networks from scratch
-* 👁️ Computer vision with PyTorch
-* 🧪 Training, evaluation & experiments
-* 📦 Custom datasets & DataLoaders
-* 🚀 Transfer learning & deployment concepts
+Benefits:
+
+* Faster training
+* Less data required
 
 ---
 
-## 🧑‍💻 Main Project
+### 🎮 Reinforcement Learning
 
-**🍔 FoodVision**
-Build an image classifier to recognize food categories using deep learning.
+* Agent interacts with environment
+* Learns via rewards
 
----
+Examples:
 
-## 👨‍🏫 Instructor
+* Robotics
+* Games
 
-**Daniel Bourke** — Machine Learning Engineer
-Focus: **practical ML, clean workflows, real-world intuition**.
+Models:
 
----
-
-# 🌍 Official Learning Resources
-
-* 📘 **Course Book:**
-  [https://www.learnpytorch.io/](https://www.learnpytorch.io/)
-
-* 💻 **Code, Slides & Projects:**
-  [https://github.com/mrdbourke/pytorch-deep-learning](https://github.com/mrdbourke/pytorch-deep-learning)
-
-* 💬 **Questions & Discussions:**
-  [https://github.com/mrdbourke/pytorch-deep-learning/discussions](https://github.com/mrdbourke/pytorch-deep-learning/discussions)
-
-* 🐞 **Issues / Bugs:**
-  [https://github.com/mrdbourke/pytorch-deep-learning/issues](https://github.com/mrdbourke/pytorch-deep-learning/issues)
-
-* 💬 **Community Support (Discord):**
-  Course Discord (accountability + Q&A)
+* Q-Learning
+* Policy Gradient
+* Deep Q-Networks
 
 ---
 
-# 🧠 Mental Models
+## 🔥 What Is PyTorch?
 
-* **AI ⊃ ML ⊃ DL**
-* Models learn **functions**, not facts
-* Data quality > model complexity
-* DL = feature learning at scale
-* PyTorch = experiment fast, debug easily
+**PyTorch** is a Python deep learning framework.
+
+Designed for:
+
+* Research
+* Prototyping
+* Production
+
+Key strengths:
+
+* Dynamic graphs
+* Pythonic API
+* GPU acceleration
+* Full ML workflow
 
 ---
 
-# 🧾 Key Terms
+## 🧱 The PyTorch Mental Model
 
-* **Tensor** — multi-dimensional array
-* **Model** — function with learnable parameters
-* **Training** — optimizing parameters via data
-* **Inference** — using a trained model
-* **Backpropagation** — gradient computation
-* **GPU** — parallel compute for tensors
-* **Dataset / DataLoader** — data pipelines
+Everything is built on:
+
+* **Tensors**
+* **Models**
+* **Loss**
+* **Optimization**
+
+---
+
+## 🔢 Tensors
+
+A **tensor** is:
+
+> A multi-dimensional numerical container with shape, dtype, and device.
+
+Examples:
+
+* Scalar → 0D
+* Vector → 1D
+* Matrix → 2D
+* Tensor → 3D+
+
+Tensors power:
+
+* Data
+* Parameters
+* Gradients
+
+---
+
+## ⚡ Accelerators (Why Training Is Fast)
+
+### 🖥️ CPU
+
+* General purpose
+* Slow for DL
+
+### 🚀 GPU
+
+* Massive parallelism
+* Matrix multiplication
+* CUDA support
+
+### ⚡ TPU
+
+* Specialized tensor hardware
+* Optimized for DL workloads
+
+> DL = matrix math → parallel hardware wins.
+
+---
+
+## 🔁 The PyTorch Workflow (End-to-End)
+
+```
+Data → Model → Loss → Optimizer → Train → Evaluate → Save → Use
+```
+
+---
+
+## 📊 Data Splits (Generalization)
+
+* **Training set** → learns patterns
+* **Validation set** → tune hyperparameters
+* **Test set** → final evaluation
+
+Purpose:
+
+> Measure generalization, not memorization.
+
+---
+
+## 🎯 Loss Functions (What Is Error?)
+
+Loss = how wrong predictions are.
+
+Examples:
+
+* `MSELoss` → regression
+* `CrossEntropyLoss` → classification
+* `BCELoss` → binary classification
+
+Lower loss = better fit.
+
+---
+
+## 🔁 Training Process (What Actually Happens)
+
+1. Forward pass
+2. Compute loss
+3. Backpropagation
+4. Update parameters
+5. Repeat
+
+This loop = **learning**.
+
+---
+
+## 🔄 Backpropagation (Core Idea)
+
+Backpropagation:
+
+> Efficiently computes gradients of loss w.r.t parameters.
+
+Powered by:
+
+* Automatic differentiation
+* Computational graphs
+
+PyTorch handles this automatically.
+
+---
+
+## ⚙️ Optimizers (How Models Learn)
+
+Optimizers update parameters using gradients.
+
+Popular ones:
+
+* SGD
+* Adam
+* AdamW
+* RMSprop
+
+---
+
+## 📉 Overfitting vs Underfitting
+
+* **Underfitting** → model too simple
+* **Overfitting** → model memorizes data
+
+Solutions:
+
+* More data
+* Regularization
+* Better architecture
+* Early stopping
+
+---
+
+## 🧯 Regularization Techniques
+
+* Weight decay
+* Dropout
+* Data augmentation
+* Early stopping
+
+Goal:
+
+> Improve generalization.
+
+---
+
+## 📈 Evaluation Metrics
+
+### Regression
+
+* MSE
+* MAE
+* RMSE
+* R²
+
+### Classification
+
+* Accuracy
+* Precision
+* Recall
+* F1-score
+* ROC-AUC
+
+---
+
+## 🧩 Common Layer Types
+
+* `Linear` → dense connections
+* `Conv2d` → image features
+* `BatchNorm` → stabilize training
+* `Dropout` → regularization
+* `Embedding` → discrete inputs
+
+---
+
+## 🧠 Best Practices (High Level)
+
+* Start simple
+* Visualize early
+* Track experiments
+* Fix data before models
+* Shapes matter
+* Generalization > accuracy
+
+---
+
+## 🧭 Final Mental Models
+
+* AI → goal
+* ML → learning from data
+* DL → learning representations
+* Model → function
+* Training → optimization
+* PyTorch → structure + flexibility
