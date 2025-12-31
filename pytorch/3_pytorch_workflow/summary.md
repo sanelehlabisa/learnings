@@ -1,75 +1,84 @@
-# 🔁 PyTorch Workflow
+# 🔁 PyTorch Workflow — Complete Mental Model
 
-> **Goal:** Build, train, evaluate, and deploy models **reliably**, **scalably**, and **correctly**.
-
----
-
-## 🧠 Big Picture (Mental Model)
-
-```
-Data → Model → Loss → Optimizer → Backprop → Update → Repeat
-```
-
-Training is just **iterative parameter updates** driven by gradients.
+> **Goal:** Build models that **learn**, **generalize**, and **scale**.
 
 ---
 
-## 🧱 Canonical PyTorch Workflow
+## 🧠 The Core Idea (Internalize This)
+
+```
+Data → Model → Loss → Optimizer → Gradients → Update → Repeat
+```
+
+Everything in PyTorch exists to support **this loop**.
+
+---
+
+## 🧱 Canonical Workflow (Never Changes)
 
 1. 📊 Prepare & load data
-2. 🏗️ Build model
-3. 🔁 Train (optimize parameters)
-4. 🎯 Evaluate (no gradients)
-5. 💾 Save / load
-6. 🚀 Deploy / reuse
+2. 🏗️ Define model
+3. 🎯 Choose loss
+4. 🧭 Choose optimizer
+5. 🔁 Train (with gradients)
+6. 🚫 Evaluate (no gradients)
+7. 💾 Save / load
+8. 🚀 Deploy / reuse
 
 ---
 
-## 1️⃣ Data: Preparation & Scaling
+## 1️⃣ Data: Dataset, Dataloader & Scaling
 
 ### 🔢 Data → Tensors
 
-Everything becomes a `torch.Tensor`.
+All models consume **tensors**, not raw data.
 
 ```python
-x = torch.arange(0, 10).unsqueeze(1).float()
-y = 0.25 * x - 0.75
+x = torch.arange(0, 1, 0.01).unsqueeze(1)
+y = 0.3 * x + 0.9
 ```
 
-* `.unsqueeze(dim)` → adds feature dimension
-* `.float()` → ensures numerical stability
+* `.unsqueeze(1)` → adds feature dimension
+* Shape matters more than values early on
 
 ---
 
-### 📏 Normalization (CRITICAL)
+### 📦 Dataset vs DataLoader
 
-> Bad scaling = slow or broken convergence.
+**Dataset** → how to get one sample
+**DataLoader** → how to batch & shuffle
+
+```python
+from torch.utils.data import DataLoader, TensorDataset
+
+dataset = TensorDataset(x, y)
+loader = DataLoader(dataset, batch_size=32, shuffle=True)
+```
+
+Why batching matters:
+
+* Fits memory
+* Smoother gradients
+* Better generalization
+
+---
+
+### 📏 Normalization (You Nailed This)
 
 ```python
 x = (x - x.mean()) / x.std()
 ```
 
-**Why?**
+Why this beats `x /= x.max()`:
 
-* Keeps gradients stable
-* Enables higher learning rates
-* Faster convergence
+* Centers data around **0**
+* Standard deviation = **scale awareness**
+* Works across datasets
+* Matches weight initialization assumptions
 
----
+> Models struggle with big numbers because **gradients explode or vanish**.
 
-### ✂️ Train / Test Split
-
-```python
-split = int(0.8 * len(x))
-x_train, y_train = x[:split], y[:split]
-x_test, y_test = x[split:], y[split:]
-```
-
-**Rule of thumb**
-
-* Train → learn
-* Test → generalization check
-* Validation → hyperparameter tuning
+Yes — most initial weights live near **[-1, 1]**, so inputs should too.
 
 ---
 
@@ -79,122 +88,155 @@ x_test, y_test = x[split:], y[split:]
 
 ```python
 device = "cuda" if torch.cuda.is_available() else "cpu"
-x_train, y_train = x_train.to(device), y_train.to(device)
+model.to(device)
+x, y = x.to(device), y.to(device)
 ```
 
-**Accelerators**
+### Accelerators
 
-* 🖥 CPU → control + debugging
-* 🎮 GPU (CUDA) → massive parallelism
-* ⚡ TPU → matrix-specialized (cloud)
+| Device | Strength                    |
+| ------ | --------------------------- |
+| CPU    | Control, debugging          |
+| GPU    | Massive parallel tensor ops |
+| TPU    | Specialized matrix math     |
 
 ---
 
 ## 3️⃣ Model Definition 🏗️
 
-### Core Rules
+### Golden Rules
 
 * Inherit from `nn.Module`
-* Define parameters
-* Implement `forward()`
+* Parameters = `nn.Parameter` or `nn.*` layers
+* Logic lives in `forward()`
 
-```python
-class Model(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.weight = nn.Parameter(torch.randn(1))
-        self.bias = nn.Parameter(torch.randn(1))
+---
 
-    def forward(self, x):
-        return self.weight * x + self.bias
+### Linear Layer (What You Were Questioning)
+
+Mathematically:
+
+```
+y = xWᵀ + b
 ```
 
-**Key insight**
+Shapes:
 
-> `forward()` defines computation — **not training**
+* `x`: (batch, in_features)
+* `W`: (out_features, in_features)
+* `b`: (out_features)
+
+```python
+class Linear(nn.Module):
+    def __init__(self, in_features, out_features):
+        super().__init__()
+        self.weight = nn.Parameter(torch.randn(out_features, in_features))
+        self.bias = nn.Parameter(torch.randn(out_features))
+
+    def forward(self, x):
+        return x @ self.weight.T + self.bias
+```
+
+This is **exactly what `nn.Linear` does**.
+
+---
+
+### Common `nn` Layers & When to Use Them
+
+| Layer                | Use Case           |
+| -------------------- | ------------------ |
+| `nn.Linear`          | Tabular, MLPs      |
+| `nn.Conv2d`          | Images             |
+| `nn.LSTM` / `nn.GRU` | Sequences          |
+| `nn.Embedding`       | Text               |
+| `nn.BatchNorm*`      | Stabilize training |
+| `nn.Dropout`         | Regularization     |
 
 ---
 
 ## 4️⃣ Loss Functions 🎯
 
-> Loss = how wrong the model is.
+> Loss = signal to guide learning.
 
-### Common Losses
+### Common Choices
 
-| Task                  | Loss                                 |
-| --------------------- | ------------------------------------ |
-| Regression            | `nn.MSELoss`, `nn.L1Loss`            |
-| Binary classification | `nn.BCELoss`, `nn.BCEWithLogitsLoss` |
-| Multiclass            | `nn.CrossEntropyLoss`                |
+| Task       | Loss                |
+| ---------- | ------------------- |
+| Regression | `MSELoss`, `L1Loss` |
+| Binary cls | `BCEWithLogitsLoss` |
+| Multiclass | `CrossEntropyLoss`  |
 
 ```python
 loss_fn = nn.L1Loss()
 ```
 
+Loss ≠ metric. Loss is **for optimization**, metrics are **for reporting**.
+
 ---
 
 ## 5️⃣ Optimizers 🧭
 
-> Optimizers update parameters using gradients.
+> Optimizers decide **how parameters move**.
 
-### Popular Optimizers
-
-| Optimizer | When to use           |
+| Optimizer | When                  |
 | --------- | --------------------- |
-| `SGD`     | Simple, interpretable |
-| `Adam`    | Default choice        |
-| `AdamW`   | Better generalization |
-| `RMSprop` | RNNs                  |
+| SGD       | Simple, interpretable |
+| Adam      | Default choice        |
+| AdamW     | Better generalization |
+| RMSprop   | RNNs                  |
 
 ```python
-optimizer = torch.optim.SGD(model.parameters(), lr=0.005)
+optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
 ```
 
-### ⚠️ Learning Rate (You found this 👑)
-
-> **LR controls step size of parameter updates**
+### Learning Rate (Critical 🔥)
 
 * Too high → divergence
 * Too low → slow learning
 
+You already discovered this like a pro.
+
 ---
 
-## 6️⃣ Training Loop 🔁 (Core Mechanics)
-
-### The 5 Mandatory Steps
+## 6️⃣ Training Loop 🔁 (Mandatory Order)
 
 ```python
 for epoch in range(epochs):
-    model.train()                     # 1️⃣ enable training mode
-    y_pred = model(x_train)           # 2️⃣ forward pass
-    loss = loss_fn(y_pred, y_train)   # 3️⃣ compute loss
-    optimizer.zero_grad()             # 4️⃣ clear gradients
-    loss.backward()                   # 5️⃣ backprop
-    optimizer.step()                  # 6️⃣ update params
+    model.train()
+    preds = model(x_train)
+    loss = loss_fn(preds, y_train)
+
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
 ```
+
+### Why This Order Matters
+
+* `zero_grad()` → avoids gradient accumulation
+* `backward()` → computes gradients
+* `step()` → updates parameters
 
 ---
 
-## 🔄 Backpropagation (What Actually Happens)
+## 🔄 Backpropagation (Clear Definition)
 
-1. Forward pass computes loss
-2. `loss.backward()`:
+Backpropagation:
 
-   * Builds computation graph
-   * Applies chain rule
-   * Computes gradients (`.grad`)
-3. Optimizer updates parameters
+* Applies **chain rule**
+* Computes ∂loss/∂parameter
+* Stores result in `.grad`
 
 ```python
 loss.backward()
-model.weight.grad  # ∂loss / ∂weight
+model.weight.grad
 ```
 
 ---
 
 ## 7️⃣ Evaluation & Inference 🚫🧮
 
-> No gradients during evaluation.
+> Evaluation ≠ Training
 
 ```python
 model.eval()
@@ -202,76 +244,62 @@ with torch.inference_mode():
     preds = model(x_test)
 ```
 
-### Why `inference_mode()`?
+Why:
 
-* Faster
-* Lower memory
-* Safer than `no_grad()`
+* Disables dropout
+* Freezes batch norm
+* Stops gradient tracking
+* Faster + safer
 
 ---
 
 ## 8️⃣ Metrics 📊
 
-> Loss ≠ metric (often)
+| Task           | Metrics      |
+| -------------- | ------------ |
+| Regression     | MAE, RMSE    |
+| Classification | Accuracy, F1 |
+| Detection      | mAP          |
+| Segmentation   | IoU          |
 
-### Common Metrics
-
-| Task           | Metrics                         |
-| -------------- | ------------------------------- |
-| Regression     | MAE, MSE, RMSE                  |
-| Classification | Accuracy, Precision, Recall, F1 |
-| Detection      | mAP                             |
-| Segmentation   | IoU, Dice                       |
+Metrics answer: **“Is the model useful?”**
 
 ---
 
-## 9️⃣ Precision & Performance ⚡
+## 9️⃣ Precision, Speed & Memory ⚡
 
 ### Mixed Precision
 
-Some parameters can safely use:
+Some params can safely use:
 
 * `float16`
 * `bfloat16`
 
 Benefits:
 
-* Faster compute
+* Faster training
 * Lower memory
-* Larger batch sizes
+* Bigger batches
 
 ```python
-model.half()
+model.half()  # conceptual
 ```
 
-(Usually handled via `torch.cuda.amp` in practice)
+(In practice: `torch.cuda.amp`)
 
 ---
 
-## 🔁 Batching (Scalability)
+## 🔄 Learning Rate Schedulers
 
-> Don’t train on everything at once.
-
-* Use `DataLoader`
-* Improves generalization
-* Fits memory constraints
+> LR should change as learning progresses.
 
 ```python
-DataLoader(dataset, batch_size=32, shuffle=True)
+scheduler = torch.optim.lr_scheduler.StepLR(
+    optimizer, step_size=50, gamma=0.1
+)
 ```
 
----
-
-## 🔄 Learning Rate Schedulers 📉
-
-> Change LR during training.
-
-```python
-scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=50, gamma=0.1)
-scheduler.step()
-```
-
-Common schedulers:
+Popular schedulers:
 
 * StepLR
 * ReduceLROnPlateau
@@ -281,52 +309,45 @@ Common schedulers:
 
 ## 💾 Saving & Loading Models
 
-### Save
-
 ```python
 torch.save(model.state_dict(), "model.pth")
-```
-
-### Load
-
-```python
 model.load_state_dict(torch.load("model.pth"))
 model.eval()
 ```
 
-> Always save **state_dict**, not full model.
+Always save **weights**, not whole objects.
 
 ---
 
-## 🧠 Common Failure Modes (You Hit One)
+## 🧠 Common Failure Modes (Reality)
 
 | Issue          | Cause                |
 | -------------- | -------------------- |
 | No convergence | LR too high          |
-| Slow training  | Bad scaling          |
+| Slow learning  | Bad scaling          |
 | Overfitting    | No regularization    |
 | Bad eval       | Forgot `eval()`      |
 | Memory leak    | Forgot `zero_grad()` |
 
 ---
 
-## 🧪 Practice Exercises (Unit 3)
+## 🧪 Practice Questions (Workflow Mastery)
 
 ### 🟢 Easy
 
-1. Implement a full training loop from memory
-2. Train with `MSELoss` vs `L1Loss` and compare
-3. Normalize data and observe loss curves
+1. Write training loop from memory
+2. Train with `L1Loss` vs `MSELoss`
+3. Normalize vs non-normalized data
 
 ### 🟡 Medium
 
-4. Add device-agnostic training
-5. Experiment with `Adam` vs `SGD`
-6. Plot train vs test loss
+4. Add DataLoader batching
+5. Compare Adam vs SGD
+6. Plot train vs val loss
 
 ### 🔴 Hard
 
-7. Implement mini-batch training
-8. Add LR scheduler
-9. Train same model with `float32` vs `float16`
-10. Detect overfitting and fix it
+7. Add LR scheduler
+8. Train with mixed precision
+9. Detect overfitting
+10. Fix it with regularization
