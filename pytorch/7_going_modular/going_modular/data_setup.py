@@ -7,7 +7,7 @@ import torch
 from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
 
-NUM_WORKERS = os.cpu_count()
+NUM_WORKERS = 0
 
 def create_data_loaders(
     train_dir: str, test_dir: str, transform: transforms.Compose, batch_size: int, num_workers: int = NUM_WORKERS 
@@ -33,7 +33,7 @@ def create_data_loaders(
             test_dir=path/to/test_dir, 
             train_transform=None, 
             batch_size=32, 
-            num_workers=4
+            num_workers=0
 
         )
     """
@@ -45,9 +45,9 @@ def create_data_loaders(
     )
     class_names = train_dataset.classes
     train_data_loader = torch.utils.data.DataLoader(
-        dataset=train_dataset, batch_size=batch_size, shuffle=True, num_workers=num_workers, pin_memory=True
+        dataset=train_dataset, batch_size=batch_size, shuffle=True, num_workers=num_workers
     )
     test_data_loader = torch.utils.data.DataLoader(
-        dataset=test_dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers, pin_memory=True
+        dataset=test_dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers
     )
     return train_data_loader, test_data_loader, class_names
