@@ -161,17 +161,16 @@ Transfer learning = **biasing the search space**, not cheating 🎯
 
 ---
 
-## 🧩 Extra Curriculum
+## 🧩 Extra Curriculum (Transfer Learning)
 
-* **Transfer ≈ smart initialization**, not fixed rules
-* Freezing layers = constraining optimization
-* Fine-tuning = controlled freedom
-* Often mirrors **human learning** (general → specific)
-* Closely related to:
+* **Fine-Tuning 🔓**
+  Freeze most layers, unfreeze only top layers to adapt pretrained features to similar tasks and avoid overfitting.
 
-  * Feature reuse
-  * Curriculum learning
-  * Representation learning
+* **TorchVision Weights API 🧠**
+  Models expose explicit pretrained weight variants (not booleans), bundling correct weights + transforms for reproducibility.
+
+* **Dataset Structure 📁**
+  Follow ImageNet-style layout (`train/`, `test/`, class folders) to enable plug-and-play datasets with `ImageFolder`.
 
 ---
 
