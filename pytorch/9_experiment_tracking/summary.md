@@ -176,6 +176,28 @@ You track once things run.
 
 ---
 
+## 🔁 Extra Curriculum
+
+* **The Bitter Lesson** 🧠
+  Modern AI progress is driven more by **scale (data + compute + models)** than handcrafted features.
+
+* **TensorBoard in PyTorch** 📊
+  Native experiment tracking for **metrics, graphs, images, and embeddings** during training.
+
+* **TensorBoard.dev** ☁️
+  Share and compare experiments remotely by uploading log directories as **immutable experiments**.
+
+* **PyTorch + VS Code** 🧩
+  VS Code supports **Jupyter notebooks and Python scripts** in a unified ML workflow.
+
+* **PyTorch Profiler** ⏱️
+  Advanced tool for **performance analysis** (CPU/GPU ops, memory, bottlenecks) at scale.
+
+* **Alternative Tracking Tools** 🔄
+  **MLflow** provides experiment logging, artifact storage, and model versioning.
+
+---
+
 ## 🧠 Mental Model
 
 > **Training = execution**
