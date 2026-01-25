@@ -244,4 +244,20 @@ Why it works:
 
 ## 🧩 Extra Curriculum
 
-*(Intentionally left blank — to be refined later)*
+**ViT PyTorch Models:** The `vit-pytorch` repository (lucidrains) provides clean, research-oriented ViT implementations and variants beyond the original paper.
+
+**TorchVision ViT:** `torchvision.models` includes officially supported, pretrained ViT architectures designed for production-ready transfer learning.
+
+**How Attention Works:** Inputs are embedded into vectors; attention computes pairwise relevance scores to aggregate global context, overcoming locality and long-range dependency limits of RNNs/CNNs.
+
+**Layer Normalization:** Normalizes activations per sample across feature dimensions, improving training stability and convergence in deep transformer stacks.
+
+**Self-Attention:** A mechanism where each token dynamically weights all other tokens in the sequence to build context-aware representations.
+
+**Multi-Head Self-Attention:** Parallel self-attention projections enable the model to capture diverse relational patterns simultaneously.
+
+**“Attention Is All You Need”:** The foundational paper introducing transformers, replacing recurrence and convolution with attention as the core computation.
+
+**Vision Transformer (ViT):** Applies transformers to vision by treating image patches as tokenized sequences, enabling global reasoning over visual inputs.
+
+---
