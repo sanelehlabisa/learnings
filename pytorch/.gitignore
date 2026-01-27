@@ -10,3 +10,5 @@ data/
 runs/
 
 pytorch-deep-learning/
+
+.gradio/
