@@ -12,3 +12,5 @@ runs/
 pytorch-deep-learning/
 
 .gradio/
+
+*.pth
