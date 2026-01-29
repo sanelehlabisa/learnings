@@ -14,3 +14,7 @@ pytorch-deep-learning/
 .gradio/
 
 *.pth
+
+*.zip
+
+11_model_deployment/demos/foodvision_mini.zip
