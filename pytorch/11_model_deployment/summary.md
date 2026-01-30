@@ -161,7 +161,7 @@ Both are required to be a strong ML engineer.
 
 ## 🧩 Extra Curriculum
 
-*(Intentionally left blank — to be explored later)*
+*(Intentionally left blank — to be explored later.)*
 
 ---
 
