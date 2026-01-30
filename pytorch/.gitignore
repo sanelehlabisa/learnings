@@ -18,3 +18,5 @@ pytorch-deep-learning/
 *.zip
 
 11_model_deployment/demos/foodvision_mini.zip
+
+dataset/

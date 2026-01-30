@@ -1,4 +1,4 @@
-# 🚀 PyTorch Model Deployment (Abstract Notes)
+# 🚀 PyTorch Model Deployment
 
 ## 🎯 What is Model Deployment?
 
