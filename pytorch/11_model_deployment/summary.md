@@ -159,9 +159,23 @@ Both are required to be a strong ML engineer.
 
 ---
 
-## 🧩 Extra Curriculum
+## 🧩 Extra Curriculum (Revised)
 
-*(Intentionally left blank — to be explored later.)*
+**Model Deployment:** Turning trained models into reliable, scalable systems is an engineering problem, not just ML.
+
+**Git & GitHub:** Enable version control, collaboration, reproducibility, and safe experimentation.
+
+**Gradio:** Rapidly build ML user interfaces and deploy models easily (e.g., Hugging Face Spaces).
+
+**Real-Time Inference:** Deployment targets include edge devices (e.g., Raspberry Pi, microcontrollers), not just servers.
+
+**People + AI Guidebook:** Google’s framework for designing human-centered ML systems and responsible AI.
+
+**TorchScript:** Optimizes PyTorch models for production, often speeding up CPU inference (~2×).
+
+**TorchServe:** A production tool for serving, scaling, and managing multiple PyTorch models.
+
+**Browser Deployment:** Running models in-browser reduces latency by eliminating network round-trips.
 
 ---
 
