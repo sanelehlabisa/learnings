@@ -1,20 +1,24 @@
-# Day 3
+# 🚀 Day 3
+
+Timing + Signal Interface + Configuration
 
 ---
 
-# Delays
+# ⏳ Delays
 
-### Purpose
+### 🎯 Purpose
 
-Create time spacing between events (blinking LED, debounce, timing control).
+Control time between events:
 
-### Types
+* Blink LED
+* Debounce
+* Protocol timing
 
-### 1️⃣ Software Delay
+---
 
-Loop-based delay using instruction cycles.
+## 1️⃣ Software Delay
 
-Example:
+Loop consumes CPU cycles.
 
 ```
 movlw 0xFF
@@ -24,128 +28,106 @@ decfsz count,f
 goto loop
 ```
 
-Used for:
+✔ Simple
+✔ Fast to implement
+❌ Blocks CPU
+❌ Not precise
 
-* Simple timing
-* Small embedded systems
-
-Limitation:
-
-* CPU blocked
-* Not precise for long timing
+Used for: small tasks, quick testing.
 
 ---
 
-### 2️⃣ Hardware Delay (Timer-Based)
+## 2️⃣ Hardware Delay (Timer-Based)
 
-Uses internal timer peripheral.
+Uses timer peripheral.
 
 Process:
 
-1. Configure timer prescaler
-2. Load start value
+1. Set prescaler
+2. Load timer
 3. Wait for overflow flag
 4. Clear flag
 
-Used for:
+✔ Accurate
+✔ Non-blocking (if interrupt used)
+✔ Scalable
 
-* Accurate timing
-* PWM
-* Interrupt scheduling
-
-Better than software delays for real systems.
+Used for: PWM, scheduling, periodic tasks.
 
 ---
 
-# More Assembly Instructions (PIC Focused)
-
-### Logical
-
-`andwf f,d`
-Bitwise AND
-
-`iorwf f,d`
-Bitwise OR
-
-`xorwf f,d`
-Bitwise XOR
-
-Used for:
-
-* Masking bits
-* Flag checking
+# 🧠 PIC Assembly – Extra Instructions
 
 ---
 
-### Compare / Skip
+## 🔎 Logical
 
-`cpfseq f`
-Compare f with W, skip if equal
-
-`decfsz f,d`
-Decrement and skip if zero
+`andwf` → Mask bits
+`iorwf` → Set bits
+`xorwf` → Toggle bits
 
 Used for:
 
-* Loops
-* Counters
+* Bit control
+* Flag operations
 
 ---
 
-### Rotate / Shift
+## 🔁 Compare / Skip
 
-`rlf f,d`
-Rotate left through carry
-
-`rrf f,d`
-Rotate right through carry
+`decfsz` → Loop counter
+`cpfseq` → Compare & skip
 
 Used for:
 
-* Bit shifting
-* LED patterns
-* Serial bit manipulation
+* Control flow
+* State logic
 
 ---
 
-# LCD (Liquid Crystal Display)
+## 🔄 Rotate / Shift
 
-### Purpose
+`rlf` / `rrf`
 
-Human-readable output.
+Used for:
 
-### Common Type
+* LED shifting
+* Bit-level protocols
+* Data packing
 
-16x2 Character LCD (HD44780 controller).
+---
 
-### Interface Modes
+# 🖥 LCD (Human Interface)
 
-* 8-bit mode
-* 4-bit mode (fewer pins)
+Purpose: Display information.
 
-### Basic Process
+Common: 16x2 (HD44780 type)
 
-1. Initialize LCD
+Modes:
+
+* 8-bit
+* 4-bit (efficient)
+
+Basic Flow:
+
+1. Initialize
 2. Send command
-3. Send data (character)
-4. Control RS, RW, EN pins
+3. Send data
+4. Respect timing
 
-Why delay matters:
-LCD requires execution time between commands.
+⚠ LCD needs delays between commands.
 
-Applications:
+Used for:
 
-* Status display
-* Sensor readout
-* Menus
+* Status
+* Measurements
+* Menu systems
 
 ---
 
-# ADC (Analog to Digital Converter)
+# 📊 ADC (Analog → Digital)
 
-### Purpose
-
-Convert analog voltage → digital number.
+Purpose: Read real-world voltage.
 
 Inside MCU:
 
@@ -153,81 +135,84 @@ Inside MCU:
 * Comparator
 * Conversion logic
 
-### Process
+Process:
 
 1. Select channel
-2. Configure reference voltage
+2. Set reference
 3. Start conversion
-4. Wait for completion
-5. Read result (ADRESH:ADRESL)
+4. Wait
+5. Read result
 
-Use Cases:
-
-* Temperature sensor
-* Potentiometer
-* Light sensor
-
-Resolution example:
-10-bit ADC → 0–1023 values
-
-Digital value:
+10-bit example:
 
 ```
 Digital = (Vin / Vref) × (2^n − 1)
 ```
 
+Used for:
+
+* Sensors
+* Control systems
+* Feedback loops
+
 ---
 
-# DAC (Digital to Analog Converter)
+# 🎚 DAC (Digital → Analog)
 
-### Purpose
-
-Convert digital value → analog voltage.
-
-Not all MCUs have true DAC.
+Purpose: Generate analog signal.
 
 Methods:
 
-### 1️⃣ True DAC Peripheral
+### 1️⃣ True DAC
 
 Direct voltage output.
 
 ### 2️⃣ PWM + RC Filter
 
-Fake analog using duty cycle.
+Duty cycle → averaged voltage.
 
-Applications:
+Used for:
 
-* Audio output
-* Analog control signals
-* Motor speed control
-
----
-
-# Execution Perspective (Day 3 Context)
-
-When using:
-
-* Delay → CPU cycles consumed
-* LCD → GPIO + timing coordination
-* ADC → Hardware peripheral + register reading
-* DAC → Digital output shaping analog behavior
-
-Everything reduces to:
-
-* Configure register
-* Trigger operation
-* Wait or handle flag
-* Read/write result
+* Motor control
+* Audio
+* Analog output control
 
 ---
 
-# Day 3 Summary
+# ⚙ PIC Configuration (Critical)
 
-You covered:
+Set once. Defines hardware behavior.
 
-* Software vs hardware delays
-* Bitwise and rotation instructions
-* LCD control fundamentals
-* ADC working principle
-* DAC generation methods
+### 🐶 Watchdog Timer (WDT)
+
+* Resets MCU if stuck.
+* Safety feature.
+
+### 🕒 Oscillator Frequency
+
+* Defines instruction speed.
+* Affects delays, UART, timers.
+
+If clock wrong → entire system timing wrong.
+
+---
+
+# 🔁 Execution Perspective
+
+Every feature reduces to:
+
+1. Configure register
+2. Trigger hardware
+3. Wait for flag
+4. Read / write result
+
+Digital logic controlling physical world.
+
+---
+
+# 🧩 Day 3 Core Theme
+
+⏱ Time control
+🔄 Signal conversion
+🖥 Human interface
+⚙ Hardware configuration
