@@ -1,26 +1,20 @@
-# 🚀 Day 3
-
-Timing + Signal Interface + Configuration
-
----
-
 # ⏳ Delays
 
 ### 🎯 Purpose
 
 Control time between events:
 
-* Blink LED
-* Debounce
-* Protocol timing
+* LED blinking
+* Debouncing
+* Communication timing
 
 ---
 
-## 1️⃣ Software Delay
+## 1️⃣ Software Delay (Cycle-Based)
 
-Loop consumes CPU cycles.
+CPU executes empty loops.
 
-```
+```asm
 movlw 0xFF
 movwf count
 loop:
@@ -29,59 +23,107 @@ goto loop
 ```
 
 ✔ Simple
-✔ Fast to implement
+✔ Quick testing
 ❌ Blocks CPU
-❌ Not precise
+❌ Timing depends on clock frequency
 
-Used for: small tasks, quick testing.
+Used for: basic timing, small systems.
 
 ---
 
 ## 2️⃣ Hardware Delay (Timer-Based)
 
-Uses timer peripheral.
+Uses internal timer peripheral.
 
 Process:
 
-1. Set prescaler
-2. Load timer
+1. Configure prescaler
+2. Load timer value
 3. Wait for overflow flag
 4. Clear flag
 
+Example (conceptual):
+
+```asm
+banksel TMR0
+movlw 0x00
+movwf TMR0
+wait:
+btfss INTCON,T0IF
+goto wait
+bcf INTCON,T0IF
+```
+
 ✔ Accurate
-✔ Non-blocking (if interrupt used)
 ✔ Scalable
+✔ Works with interrupts
 
-Used for: PWM, scheduling, periodic tasks.
-
----
-
-# 🧠 PIC Assembly – Extra Instructions
+Used for: PWM, periodic tasks, scheduling.
 
 ---
 
-## 🔎 Logical
+# 🧠 Crystal Oscillator (Clock Source)
+
+A crystal oscillator is essentially a **stable square-wave generator**.
+
+Built from:
+
+* Quartz crystal
+* Capacitors
+* Internal amplifier
+
+Purpose:
+
+* Provides stable frequency reference
+* Defines instruction execution speed
+
+If clock changes → all delays and timings change.
+
+---
+
+# 🧠 PIC Assembly – Core Control Instructions
+
+---
+
+## 🔎 Logical Operations
 
 `andwf` → Mask bits
 `iorwf` → Set bits
 `xorwf` → Toggle bits
 
+Example:
+
+```asm
+movlw 0x01
+xorwf LATC,f   ; Toggle RC0
+```
+
 Used for:
 
-* Bit control
-* Flag operations
+* Bit manipulation
+* Port control
 
 ---
 
-## 🔁 Compare / Skip
+## 🔁 Compare / Skip Logic
 
-`decfsz` → Loop counter
-`cpfseq` → Compare & skip
+`decfsz` → Loop until zero
+`cpfseq` → Skip if equal
+
+Example:
+
+```asm
+movlw 10
+movwf counter
+loop:
+decfsz counter,f
+goto loop
+```
 
 Used for:
 
-* Control flow
-* State logic
+* Counters
+* State transitions
 
 ---
 
@@ -89,61 +131,65 @@ Used for:
 
 `rlf` / `rrf`
 
+Example:
+
+```asm
+rlf LATC,f   ; Shift LED pattern
+```
+
 Used for:
 
-* LED shifting
-* Bit-level protocols
-* Data packing
+* LED patterns
+* Serial communication
+* Bit-level operations
 
 ---
 
 # 🖥 LCD (Human Interface)
 
-Purpose: Display information.
-
-Common: 16x2 (HD44780 type)
+Common: 16x2 (HD44780 controller)
 
 Modes:
 
 * 8-bit
-* 4-bit (efficient)
+* 4-bit (efficient pin usage)
 
 Basic Flow:
 
 1. Initialize
 2. Send command
-3. Send data
-4. Respect timing
+3. Send character
+4. Respect execution delay
 
-⚠ LCD needs delays between commands.
+LCD requires timing gaps between commands.
 
 Used for:
 
-* Status
+* Status display
 * Measurements
-* Menu systems
+* Simple UI
 
 ---
 
 # 📊 ADC (Analog → Digital)
 
-Purpose: Read real-world voltage.
+Purpose: Convert voltage → numeric value.
 
-Inside MCU:
+Internal blocks:
 
 * Sample & Hold
 * Comparator
-* Conversion logic
+* SAR logic
 
 Process:
 
 1. Select channel
-2. Set reference
+2. Set reference voltage
 3. Start conversion
-4. Wait
+4. Wait for completion
 5. Read result
 
-10-bit example:
+10-bit resolution:
 
 ```
 Digital = (Vin / Vref) × (2^n − 1)
@@ -152,61 +198,107 @@ Digital = (Vin / Vref) × (2^n − 1)
 Used for:
 
 * Sensors
-* Control systems
-* Feedback loops
+* Feedback systems
+* Control loops
 
 ---
 
 # 🎚 DAC (Digital → Analog)
 
-Purpose: Generate analog signal.
+Purpose: Generate analog voltage.
 
-Methods:
+### Methods
 
-### 1️⃣ True DAC
-
-Direct voltage output.
-
-### 2️⃣ PWM + RC Filter
-
-Duty cycle → averaged voltage.
+1️⃣ True DAC peripheral
+2️⃣ PWM + RC filter (average voltage)
 
 Used for:
 
-* Motor control
+* Motor speed control
 * Audio
-* Analog output control
+* Analog control signals
 
 ---
 
-# ⚙ PIC Configuration (Critical)
+# ⚙ PIC Configuration (Critical Layer)
 
-Set once. Defines hardware behavior.
+Configuration bits define hardware behavior before program runs.
 
 ### 🐶 Watchdog Timer (WDT)
 
 * Resets MCU if stuck.
-* Safety feature.
+* Improves reliability.
 
-### 🕒 Oscillator Frequency
+### 🕒 Oscillator Selection
 
-* Defines instruction speed.
-* Affects delays, UART, timers.
+* Internal / external clock
+* Defines instruction cycle time
 
-If clock wrong → entire system timing wrong.
+Instruction cycle (PIC):
+
+```
+T_instruction = 4 / Fosc
+```
+
+Clock affects:
+
+* Delays
+* Timers
+* Communication baud rate
 
 ---
 
-# 🔁 Execution Perspective
+# 🟢 Arduino Perspective (Abstraction Layer)
 
-Every feature reduces to:
+Built on AVR MCUs.
 
-1. Configure register
-2. Trigger hardware
-3. Wait for flag
-4. Read / write result
+## 🔹 Bootloader
 
-Digital logic controlling physical world.
+Small program that:
+
+* Waits for serial upload
+* Programs flash memory
+
+## 🔹 IDE
+
+Compiles C/C++ → machine code → uploads via serial.
+
+## 🔹 Digital IO
+
+Write:
+
+```cpp
+digitalWrite(13, HIGH);
+```
+
+Read:
+
+```cpp
+digitalRead(2);
+```
+
+Behind the scenes:
+
+* Configures DDR register
+* Writes to PORT register
+
+Abstraction hides hardware registers.
+
+---
+
+# 🔁 Execution Model (Universal)
+
+All embedded systems follow:
+
+1️⃣ Configure hardware registers
+2️⃣ Trigger peripheral
+3️⃣ Wait for flag / event
+4️⃣ Read or write data
+
+Machine code executes:
+Fetch → Decode → Execute → Repeat
+
+Digital instructions → Physical effect on pins.
 
 ---
 
@@ -216,3 +308,4 @@ Digital logic controlling physical world.
 🔄 Signal conversion
 🖥 Human interface
 ⚙ Hardware configuration
+🧭 Clock defines system reality
