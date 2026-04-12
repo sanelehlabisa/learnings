@@ -69,23 +69,23 @@ The wires that connect components. The *address bus* carries memory addresses; t
 Think of it this way: a quad-core CPU is essentially four CPUs on the same chip, sharing the L3 cache and the connection to RAM.
 
 ```
-┌─────────────────────────────────────────────┐
-│                  CPU Package                │
-│                                             │
-│  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐
-│  │ Core 0  │  │ Core 1  │  │ Core 2  │  │ Core 3  │
-│  │  ALU    │  │  ALU    │  │  ALU    │  │  ALU    │
-│  │  Regs   │  │  Regs   │  │  Regs   │  │  Regs   │
-│  │  L1/L2  │  │  L1/L2  │  │  L1/L2  │  │  L1/L2  │
-│  └────┬────┘  └────┬────┘  └────┬────┘  └────┬────┘
-│       └────────────┴────────────┴────────────┘
-│                   Shared L3 Cache               │
-│                   Memory Controller             │
-└───────────────────────┬─────────────────────────┘
-                        │
-                    ┌───┴───┐
-                    │  RAM  │  ← Shared by ALL cores
-                    └───────┘
+┌──────────────────────────────────────────────────────┐
+│                      CPU Package                     │
+│                                                      │
+│  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐  │
+│  │ Core 0  │  │ Core 1  │  │ Core 2  │  │ Core 3  │  │
+│  │  ALU    │  │  ALU    │  │  ALU    │  │  ALU    │  │
+│  │  Regs   │  │  Regs   │  │  Regs   │  │  Regs   │  │
+│  │  L1/L2  │  │  L1/L2  │  │  L1/L2  │  │  L1/L2  │  │ 
+│  └────┬────┘  └────┬────┘  └────┬────┘  └────┬────┘  │
+│       └────────────┴────────────┴────────────┘       │
+│                   Shared L3 Cache                    │
+│                   Memory Controller                  │
+└──────────────────────────┬───────────────────────────┘
+                           │
+                       ┌───┴───┐
+                       │  RAM  │  ← Shared by ALL cores
+                       └───────┘
 ```
 
 **RAM is shared across all cores.** This is the root cause of most concurrency bugs — two cores can read and write the same memory location simultaneously, causing unpredictable results.
