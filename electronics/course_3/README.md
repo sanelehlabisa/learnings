@@ -11,7 +11,7 @@
 5. [Motor Control & Power Electronics](#5-motor-control--power-electronics)
 6. [Feedback & Closed-Loop Control](#6-feedback--closed-loop-control)
 7. [Position & Motion Sensors](#7-position--motion-sensors)
-8. [Fluid Power — Pneumatics & Hydraulics](#8-fluid-power--pneumatics--hydraulics)
+8. [Fluid Power - Pneumatics & Hydraulics](#8-fluid-power--pneumatics--hydraulics)
 9. [Robot Arm Design](#9-robot-arm-design)
 10. [Precision Drive Systems](#10-precision-drive-systems)
 11. [Safety Systems](#11-safety-systems)
@@ -24,7 +24,7 @@
 
 ### What a Machine Does
 
-A machine converts energy into useful motion or force — changing magnitude, direction, or type.
+A machine converts energy into useful motion or force - changing magnitude, direction, or type.
 
 ```
 Motor → Gearbox → Wheels → Movement
@@ -58,7 +58,7 @@ Speed ↑  →  Force ↓
 Power = Force × Speed = constant (ideal machine)
 ```
 
-Real machines lose some power to friction — efficiency < 100%.
+Real machines lose some power to friction - efficiency < 100%.
 
 ```
 Efficiency = (Power_out / Power_in) × 100%
@@ -66,7 +66,7 @@ Efficiency = (Power_out / Power_in) × 100%
 
 ### Torque
 
-Torque is rotational force — the tendency to cause rotation.
+Torque is a rotational force - the tendency to cause rotation.
 
 ```
 Torque (τ) = Force × Radius    [N·m]
@@ -84,14 +84,14 @@ Three classes based on fulcrum, load, and effort positions:
 | 2nd | Load between fulcrum and effort | Wheelbarrow | Always >1 |
 | 3rd | Effort between fulcrum and load | Forearm, tweezers | Always <1 (speed gain) |
 
-Robot arms use 3rd-class lever geometry — motors produce fast, precise movement at the cost of force.
+Robot arms use 3rd-class lever geometry - motors produce fast, precise movement at the cost of force.
 
 ### Pulleys
 
 Single fixed pulley: changes force direction only (MA=1).
 Block and tackle (multiple pulleys): MA = number of rope segments supporting load.
 
-Used in: cable-driven robots, counterbalance systems, lifting mechanisms.
+Used in: cable-driven robots, counterbalance systems, and lifting mechanisms.
 
 ---
 
@@ -99,7 +99,7 @@ Used in: cable-driven robots, counterbalance systems, lifting mechanisms.
 
 ### Gear Basics
 
-Gears transfer rotational motion between shafts. Meshing gears rotate in opposite directions — add an idler gear to reverse direction without changing ratio.
+Gears transfer rotational motion between shafts. Meshing gears rotate in opposite directions - add an idler gear to reverse direction without changing the ratio.
 
 ```
 Gear Ratio = Teeth_driven / Teeth_driver = Speed_in / Speed_out
@@ -114,7 +114,7 @@ Example: 10-tooth driving 50-tooth → ratio 5:1 → 5× torque, 1/5 speed.
 
 ### Compound Gear Trains
 
-Multiple gear stages in series — ratios multiply.
+Multiple gear stages in series - ratios multiply.
 
 ```
 Stage 1: 5:1
@@ -135,13 +135,13 @@ Used when a small motor must drive a heavy load slowly and precisely.
 | Rack & Pinion | Rotation → linear | CNC, steering |
 | Planetary | Compact, high torque | Gearboxes, power tools |
 
-**Worm gears** are self-locking — load cannot back-drive the motor. Useful for holding position without power (robot joints, lifts). Low efficiency (~50%).
+**Worm gears** are self-locking - load cannot back-drive the motor. Useful for holding a position without power (robot joints, lifts). Low efficiency (~50%).
 
-**Planetary gears** distribute load across multiple planet gears — high torque density, concentric shafts. Used in virtually all electric motors with built-in gearboxes.
+**Planetary gears** distribute load across multiple planet gears - high torque density, concentric shafts. Used in virtually all electric motors with built-in gearboxes.
 
 ### Backlash
 
-The small clearance between meshing gear teeth. When motor reverses direction, output doesn't move until the gap closes.
+The small clearance between meshing gear teeth. When the motor reverses direction, the output doesn't move until the gap closes.
 
 Effects: positioning error, vibration, reduced precision, especially bad in robot arms and CNC.
 
@@ -154,7 +154,7 @@ Effects: positioning error, vibration, reduced precision, especially bad in robo
 
 ### Belt & Chain Drives
 
-Alternative to gears for transmitting power over distance.
+An alternative to gears for transmitting power over a distance.
 
 | Type | Backlash | Slip | Use |
 |------|----------|------|-----|
@@ -162,7 +162,7 @@ Alternative to gears for transmitting power over distance.
 | V-belt | None | Possible | Power tools |
 | Chain | Minimal | None | Bikes, conveyors |
 
-Timing belts are the most common in robotics — precise, lightweight, no lubrication.
+Timing belts are the most common in robotics - precise, lightweight, no lubrication.
 
 ---
 
@@ -179,7 +179,7 @@ Force = Torque / (pitch / 2π) × efficiency
 
 Smaller pitch → more force, slower travel, better precision.
 
-Self-locking when pitch angle < friction angle — holds position without power.
+Self-locking when pitch angle < friction angle - holds position without power.
 
 ### Ball Screw
 
@@ -224,7 +224,7 @@ Shallow wedge → higher MA, more force for same input. Used in clamping, splitt
 
 ### DC Brushed Motor
 
-The most common and simplest. Brushes and commutator switch current direction as shaft rotates.
+The most common and simplest. Brushes and the commutator switch the current direction as the shaft rotates.
 
 **Key relationships:**
 ```
@@ -236,20 +236,20 @@ Back EMF ∝ Speed
 At stall (zero speed): max current, max torque, zero back EMF.
 At no load: max speed, min current, back EMF ≈ supply voltage.
 
-**Back EMF** is voltage generated by the spinning motor acting as a generator. It limits current draw as speed increases. Useful for speed estimation and sensorless control.
+**Back EMF** is the voltage generated by the spinning motor acting as a generator. It limits current draw as speed increases. Useful for speed estimation and sensorless control.
 
 Limitations: brushes wear, commutator arcs, speed limit ~10,000 RPM in typical motors.
 
 ### DC Brushless Motor (BLDC)
 
-No brushes — electronic commutation replaces mechanical switching.
+No brushes - electronic commutation replaces mechanical switching.
 
 ```
 Stator: fixed coils
 Rotor: permanent magnets
 ```
 
-Phases (usually 3) switched by external controller. Requires knowing rotor position — Hall sensors or back EMF (sensorless).
+Phases (usually 3) are switched by an external controller. Requires knowing rotor position - Hall sensors or back EMF (sensorless).
 
 | vs Brushed | Difference |
 |-----------|-----------|
@@ -263,7 +263,7 @@ Uses: drones (high RPM), electric vehicles, cooling fans, power tools, CNC spind
 
 ### Stepper Motor
 
-Moves in discrete angular steps — precise open-loop position control without feedback.
+Moves in discrete angular steps - precise open-loop position control without feedback.
 
 ```
 Step angle (typical) = 1.8° → 200 steps/revolution
@@ -278,7 +278,7 @@ Operation: energize coils in sequence → rotor snaps to each position.
 | Higher torque | Simpler driver |
 | Needs H-bridge per phase | Can use simpler transistors |
 
-**Holding torque:** stepper holds position when energized — no external brake needed.
+**Holding torque:** stepper holds position when energized - no external brake needed.
 
 **Step skipping:** if torque demand exceeds motor rating, steps are missed silently. No error detection without encoder. Always size with margin.
 
@@ -292,7 +292,7 @@ Industrial servo: BLDC or AC motor + high-resolution encoder + external servo dr
 
 ### AC Induction Motor
 
-Most common industrial motor. Rotating magnetic field in stator induces current in rotor — no electrical connection to rotor.
+Most common industrial motor. Rotating magnetic field in stator induces current in rotor - no electrical connection to rotor.
 
 ```
 Synchronous speed = 120 × f / poles    [RPM]
@@ -305,7 +305,7 @@ Slip (~3–5%) is necessary for torque production. Speed is essentially determin
 
 ### Synchronous AC Motor
 
-Rotor locks to rotating magnetic field — no slip. Constant speed regardless of load (until stall). Used in precision timing and servo applications.
+Rotor locks to rotating magnetic field - no slip. Constant speed regardless of load (until stall). Used in precision timing and servo applications.
 
 ### Motor Selection Criteria
 
@@ -335,7 +335,7 @@ IN1=IN2           →  Brake (both low = coast, both high = brake)
 
 PWM on enable pin controls speed.
 
-**Never turn on both switches in the same leg simultaneously** — shoot-through: direct short from supply to ground, destroys MOSFETs.
+**Never turn on both switches in the same leg simultaneously** - shoot-through: direct short from supply to ground, destroys MOSFETs.
 
 Add dead-time (small delay) between turning one switch off and the other on.
 
@@ -375,14 +375,14 @@ Inject DC into AC motor stator after disconnecting AC supply. Creates static mag
 
 Every inductive load (motor, relay, solenoid) generates a voltage spike when current is suddenly interrupted (V = L × dI/dt). This spike can destroy driver transistors.
 
-Always place a diode across inductive loads — clamps the spike.
+Always place a diode across inductive loads - clamps the spike.
 
 ```
 Diode cathode → positive supply
 Diode anode  → negative supply / load side
 ```
 
-Schottky diodes preferred for fast switching — lower forward voltage, faster recovery.
+Schottky diodes preferred for fast switching - lower forward voltage, faster recovery.
 
 ---
 
@@ -484,7 +484,7 @@ Velocity = pulse_count / time
 
 ### Resolver
 
-Analog device — measures angle via electromagnetic coupling. Outputs sine and cosine signals.
+Analog device - measures angle via electromagnetic coupling. Outputs sine and cosine signals.
 
 ```
 Vsin = V_excitation × sin(θ)
@@ -492,11 +492,11 @@ Vcos = V_excitation × cos(θ)
 θ = atan2(Vsin, Vcos)
 ```
 
-Robust, works in extreme temperature/vibration — preferred in aerospace and industrial over encoders. Needs R/D (resolver-to-digital) converter chip.
+Robust, works in extreme temperature/vibration - preferred in aerospace and industrial over encoders. Needs R/D (resolver-to-digital) converter chip.
 
 ### Potentiometer (Analog Position)
 
-Simplest position sensor. Resistance varies with angle. Analog output — read with ADC.
+Simplest position sensor. Resistance varies with angle. Analog output - read with ADC.
 
 ```
 Position = (V_out / V_supply) × max_angle
@@ -533,7 +533,7 @@ Angle = α × (Angle + gyro×dt) + (1−α) × accel_angle
 
 Simple mechanical or optical switch at travel boundaries. Prevents over-travel. Essential for all CNC axes and robot joints.
 
-Always include in hardware — software limits alone are not sufficient for safety.
+Always include in hardware - software limits alone are not sufficient for safety.
 
 ### Ultrasonic & IR Distance
 
@@ -551,7 +551,7 @@ Used in: force feedback, grip control, torque measurement.
 
 ---
 
-## 8. Fluid Power — Pneumatics & Hydraulics
+## 8. Fluid Power - Pneumatics & Hydraulics
 
 ### Comparison
 
@@ -609,7 +609,7 @@ Pressure drops as air is consumed
 Tank acts as a capacitor (stores energy, buffers supply)
 ```
 
-Pressure relief valve essential — prevents over-pressurization.
+Pressure relief valve essential - prevents over-pressurization.
 
 ### Directional Control Valves
 
@@ -633,7 +633,7 @@ Buoyant force = Weight of fluid displaced
 
 Float: buoyant force > weight. Sink: weight > buoyant force.
 
-Submarines control depth by changing effective density — add/remove water from ballast tanks.
+Submarines control depth by changing effective density - add/remove water from ballast tanks.
 
 ```
 Density = Mass / Volume
@@ -643,12 +643,12 @@ Higher density → sink
 
 ### Fluid System Safety
 
-Compressed fluids store large amounts of energy — sudden release is dangerous.
+Compressed fluids store large amounts of energy - sudden release is dangerous.
 
 - Always depressurize before maintenance
 - Use rated components (check pressure ratings)
 - Pressure relief valves mandatory
-- Secure all fittings — pneumatic hoses whip violently if disconnected under pressure
+- Secure all fittings - pneumatic hoses whip violently if disconnected under pressure
 - Never point cylinders toward people
 
 ---
@@ -663,7 +663,7 @@ Each independent joint = 1 DOF. 6 DOF required for full position + orientation i
 1 DOF: slide along a line
 3 DOF: reach any point in 3D space (position only)
 6 DOF: reach any point with any orientation
-7 DOF: redundant (like human arm) — avoids obstacles
+7 DOF: redundant (like human arm) - avoids obstacles
 ```
 
 ### Joint Types
@@ -685,7 +685,7 @@ Elbow joint: supports forearm + end-effector → medium
 Wrist joint: supports end-effector only → lowest
 ```
 
-Rule: motors and gearboxes get larger/stronger toward the base. Moving motors toward the base reduces arm inertia — faster, more precise motion.
+Rule: motors and gearboxes get larger/stronger toward the base. Moving motors toward the base reduces arm inertia - faster, more precise motion.
 
 ### Lever Effect on Joints
 
@@ -708,11 +708,11 @@ Adding mass on the opposite side of a joint pivot reduces net torque demand.
 τ_net = F_load × d_load − F_counterweight × d_counterweight
 ```
 
-When balanced: motor only overcomes inertia and friction — not gravity. Reduces motor size requirement and power consumption. Used in: industrial arms, camera cranes, humanoid robots.
+When balanced: motor only overcomes inertia and friction - not gravity. Reduces motor size requirement and power consumption. Used in: industrial arms, camera cranes, humanoid robots.
 
 ### End Effectors
 
-The robot's "hand" — interacts with the environment.
+The robot's "hand" - interacts with the environment.
 
 | Type | Use |
 |------|-----|
@@ -728,7 +728,7 @@ The robot's "hand" — interacts with the environment.
 **Forward kinematics:** given joint angles → calculate end-effector position.
 **Inverse kinematics:** given desired position → calculate required joint angles.
 
-IK has multiple solutions (like your arm reaching a point with elbow up or down) and singularities (positions where solution breaks down — joints align).
+IK has multiple solutions (like your arm reaching a point with elbow up or down) and singularities (positions where solution breaks down - joints align).
 
 ---
 
@@ -755,7 +755,7 @@ Used in: robot arms (all 6-axis industrial robots use them), space mechanisms, m
 
 ### Cycloidal Drive
 
-Eccentric bearing rotates a cycloidal disc against a ring of pins. Multiple pins engaged simultaneously — very high shock resistance.
+Eccentric bearing rotates a cycloidal disc against a ring of pins. Multiple pins engaged simultaneously - very high shock resistance.
 
 ```
 Gear ratio = Number of pins − 1
@@ -822,11 +822,11 @@ Logic: condition A must be TRUE before B is allowed. Hardware interlocks are ind
 
 Define safe travel range for every axis. Hardware limit = physical switch (cuts power). Software limit = controller refuses to command beyond boundary.
 
-Both must exist. Hardware limit is last-resort — software limit prevents reaching it.
+Both must exist. Hardware limit is last-resort - software limit prevents reaching it.
 
 ### Safe Torque Off (STO)
 
-Modern drives include STO input — removes gate signals from output transistors without removing power from DC bus. Fast, no high-energy switching transients. IEC 61508 / ISO 13849 safety function.
+Modern drives include STO input - removes gate signals from output transistors without removing power from DC bus. Fast, no high-energy switching transients. IEC 61508 / ISO 13849 safety function.
 
 ### Risk Assessment
 
@@ -921,7 +921,7 @@ Self-locking, high reduction?          → Worm gear
 2. Is the mechanical load within motor rating? (measure current)
 3. Is there backlash or slip causing position error?
 4. Is feedback signal clean? (check encoder/resolver with oscilloscope)
-5. Are PID gains appropriate? (observe step response — overshoot, oscillation, steady-state error)
+5. Are PID gains appropriate? (observe step response - overshoot, oscillation, steady-state error)
 6. Are limit switches and safety interlocks functioning?
 7. Is thermal management adequate? (motors and drivers heat up under load)
 
