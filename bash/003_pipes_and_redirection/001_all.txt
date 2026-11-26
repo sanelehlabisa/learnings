@@ -1,0 +1,2 @@
+ls: cannot access '001_missing.txt': No such file or directory
+001_log.txt
