@@ -1,0 +1,2 @@
+A shell is a text-based interface that lets you talk to your computer.
+There are different types of shells. Bash (Bourne Again SHell)
