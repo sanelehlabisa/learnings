@@ -1,0 +1,6 @@
+bananas,2
+apples,1
+kiwis,3
+oranges,20
+bananas,4
+kiwis,3
