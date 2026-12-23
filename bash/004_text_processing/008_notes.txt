@@ -1,0 +1,3 @@
+Bash is a shell.
+It runs commands.
+It runs scripts too.
